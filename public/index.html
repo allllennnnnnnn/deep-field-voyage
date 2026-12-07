@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030509">
+  <meta name="description" content="深空星系漫游：以天文观测质感漫游银河系、仙女座M31等22个星系，查看行星档案并留下观测记录。">
+  <title>深空 · 星系漫游</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030509'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23dceaf4'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%235d7f95' stroke-opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- 三维渲染画布 -->
+  <canvas id="scene" aria-label="可交互的三维星系场景"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 星系 / 行星的悬浮文字标签（由 JS 定位） -->
+  <div id="labels" class="labels" aria-hidden="true"></div>
+
+  <!-- 顶部：标题与搜索 -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-title">深空</span>
+      <span class="brand-sub">DEEP FIELD · 星系漫游</span>
+    </div>
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.4"></circle>
+        <path d="M15.8 15.8 20 20"></path>
+      </svg>
+      <input id="search-input" type="search" placeholder="搜索星系或行星，回车定位" aria-label="搜索星系或行星" spellcheck="false">
+    </form>
+  </header>
+
+  <!-- 进入星系内部后显示的星域信息 -->
+  <div id="view-caption" class="view-caption" hidden>
+    <p class="eyebrow">星系内部 · INTERIOR</p>
+    <h1 id="view-title"></h1>
+    <p id="view-subtitle"></p>
+  </div>
+
+  <p id="hint" class="hint">拖拽旋转 · 滚轮缩放 · 点击星系进入</p>
+
+  <button id="btn-back" class="btn-back" type="button" hidden>← 返回深空星图</button>
+
+  <!-- 行星档案 + 留言面板 -->
+  <div id="modal-layer" class="modal-layer" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="planet-name">
+      <button id="modal-close" class="modal-close" type="button" aria-label="关闭行星档案">×</button>
+      <p class="panel-kicker">PLANET FILE · 行星档案</p>
+      <h2 id="planet-name"></h2>
+      <p id="planet-meta" class="planet-meta"></p>
+      <p id="planet-desc" class="planet-desc"></p>
+
+      <div class="panel-rule"></div>
+
+      <div class="comments-head">
+        <h3>观测者留言</h3>
+        <span id="comment-count" class="comment-count"></span>
+      </div>
+      <ul id="comment-list" class="comment-list"></ul>
+
+      <form id="comment-form" class="comment-form">
+        <textarea id="comment-input" rows="2" maxlength="300" placeholder="留下你的观测记录…" aria-label="留言内容"></textarea>
+        <div class="comment-form-foot">
+          <span id="comment-status" class="comment-status" role="status"></span>
+          <button type="submit" id="comment-submit" class="btn-submit">提交留言</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="fader" class="fader" aria-hidden="true"></div>
+
+  <!-- 初始加载层 -->
+  <div id="loading" class="loading">
+    <div class="loading-inner">
+      <div class="loading-line"></div>
+      <p>正在校准星图…</p>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
