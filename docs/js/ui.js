@@ -295,7 +295,7 @@ export class UI {
     const title = document.createElement('strong');
     title.textContent = '未能读取星图数据';
     const text = document.createElement('span');
-    text.textContent = `${message || '网络异常'}。请确认后端已启动（npm start），然后刷新页面重试。`;
+    text.textContent = `${message || '网络异常'}。请检查网络后刷新页面重试。`;
     box.append(title, text);
     this.el.loadingInner.replaceChildren(box);
   }

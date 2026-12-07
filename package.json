@@ -1,18 +1,12 @@
 {
-  "name": "deep-field-galaxy-voyage",
+  "name": "deep-field-voyage",
   "version": "1.0.0",
   "private": true,
-  "description": "深空星系漫游 · Three.js + Express + SQLite",
-  "main": "server/index.js",
+  "description": "深空星系漫游 · 纯静态 Three.js 星系网站",
   "scripts": {
-    "start": "node server/index.js",
-    "seed": "node server/seed.js"
+    "start": "node scripts/serve.js"
   },
   "engines": {
-    "node": ">=22.13"
-  },
-  "dependencies": {
-    "express": "^4.21.2",
-    "three": "^0.187.0"
+    "node": ">=18"
   }
 }

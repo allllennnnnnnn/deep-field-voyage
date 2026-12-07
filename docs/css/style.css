@@ -463,6 +463,14 @@ button {
   color: var(--dim);
 }
 
+.comments-hint {
+  margin: 2px 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  opacity: 0.75;
+}
+
 .comment-list {
   flex: 1 1 auto;
   min-height: 42px;
